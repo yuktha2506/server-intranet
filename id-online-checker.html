@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ID Online Checker – Aadhaar, PAN, Voter ID</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mute:#5b6675;--line:#e3e7ec;--acc:#1f5fbf;--ok:#1a7f45;--bad:#b42318;--warn:#9a6700}
+  @media (prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b2129;--ink:#e8edf3;--mute:#9aa6b4;--line:#2b3440;--acc:#6ea3ff;--ok:#4cc38a;--bad:#ff8a80;--warn:#e3b341}}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 48px}
+  h1{font-size:24px;margin:0 0 4px}
+  .sub{color:var(--mute);margin:0 0 22px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card h2{font-size:17px;margin:0 0 2px}
+  .tag{font-size:12px;color:var(--mute);margin:0 0 12px}
+  label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+  .row{display:flex;gap:8px}
+  input{flex:1;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:inherit;letter-spacing:.04em}
+  button{padding:9px 12px;border:0;border-radius:8px;background:var(--acc);color:#fff;font:inherit;cursor:pointer}
+  .res{min-height:22px;font-size:13px;margin:8px 0 12px}
+  .ok{color:var(--ok)} .bad{color:var(--bad)}
+  ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+  li{padding:9px 0;border-bottom:1px solid var(--line)}
+  li a{color:var(--acc);font-weight:600;text-decoration:none}
+  li a:hover{text-decoration:underline}
+  li span{display:block;font-size:12.5px;color:var(--mute)}
+  .note{margin-top:22px;font-size:13px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:8px;padding:12px 14px}
+  .note b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ID Online Checker</h1>
+  <p class="sub">Micro Tech CNC Group · Quick format check + links to official Government of India verification portals</p>
+
+  <div class="grid">
+    <!-- AADHAAR NUMBER -->
+    <section class="card">
+      <h2>1. Aadhaar Number</h2>
+      <p class="tag">UIDAI · 12-digit number</p>
+      <form id="fA"><label for="iA">Quick format check (stays in your browser)</label>
+        <div class="row"><input id="iA" inputmode="numeric" maxlength="14" placeholder="XXXX XXXX XXXX" autocomplete="off"><button>Check</button></div></form>
+      <div class="res" id="rA"></div>
+      <ul>
+        <li><a href="https://myaadhaar.uidai.gov.in/check-aadhaar-validity" target="_blank" rel="noopener">Verify an Aadhaar Number</a><span>Official UIDAI check – confirms the number is valid and not deactivated; shows age band, gender, state, last 3 digits of mobile.</span></li>
+        <li><a href="https://myaadhaar.uidai.gov.in/" target="_blank" rel="noopener">myAadhaar Portal</a><span>All UIDAI online services (verify email/mobile, download e-Aadhaar, status).</span></li>
+      </ul>
+    </section>
+
+    <!-- AADHAAR FACE + ADDRESS -->
+    <section class="card">
+      <h2>2. Aadhaar Face ID + Address Proof</h2>
+      <p class="tag">UIDAI · Face authentication & digitally signed address</p>
+      <ul>
+        <li><a href="https://uidai.gov.in/aadhaar-app-faq" target="_blank" rel="noopener">New Aadhaar App (Face Auth + QR)</a><span>Holder authenticates with live face scan and shares a signed QR with selected fields (name, photo, address). Verifier scans the QR in the same app.</span></li>
+        <li><a href="https://play.google.com/store/apps/details?id=in.gov.uidai.facerd" target="_blank" rel="noopener">Aadhaar Face RD (Android)</a><span>UIDAI face-capture service required on Android for face authentication.</span></li>
+        <li><a href="https://myaadhaar.uidai.gov.in/offline-ekyc" target="_blank" rel="noopener">Aadhaar Paperless Offline e-KYC</a><span>Employee generates a UIDAI-signed XML (photo + name + address) with share code – valid digital address proof.</span></li>
+        <li><a href="https://myaadhaar.uidai.gov.in/genricDownloadAadhaar" target="_blank" rel="noopener">Download e-Aadhaar</a><span>Signed PDF; the Secure QR on it carries photo & address for offline verification.</span></li>
+        <li><a href="https://www.digilocker.gov.in/" target="_blank" rel="noopener">DigiLocker</a><span>Issuer-verified Aadhaar, PAN & other documents shared directly by the holder.</span></li>
+      </ul>
+    </section>
+
+    <!-- PAN -->
+    <section class="card">
+      <h2>3. PAN Number</h2>
+      <p class="tag">Income Tax Dept · 10 characters (ABCDE1234F)</p>
+      <form id="fP"><label for="iP">Quick format check (stays in your browser)</label>
+        <div class="row"><input id="iP" maxlength="10" placeholder="ABCDE1234F" autocomplete="off" style="text-transform:uppercase"><button>Check</button></div></form>
+      <div class="res" id="rP"></div>
+      <ul>
+        <li><a href="https://eportal.incometax.gov.in/iec/foservices/#/pre-login/verifyYourPAN" target="_blank" rel="noopener">Verify PAN Status</a><span>Official e-Filing check – enter PAN, full name, DOB, mobile (OTP). Confirms PAN is active and details match.</span></li>
+        <li><a href="https://www.incometax.gov.in/iec/foportal/" target="_blank" rel="noopener">e-Filing Portal Home</a><span>Also: Link Aadhaar status, Know your PAN, Instant e-PAN.</span></li>
+      </ul>
+    </section>
+
+    <!-- VOTER ID -->
+    <section class="card">
+      <h2>4. Voter ID (EPIC)</h2>
+      <p class="tag">Election Commission of India · usually 3 letters + 7 digits</p>
+      <form id="fV"><label for="iV">Quick format check (stays in your browser)</label>
+        <div class="row"><input id="iV" maxlength="12" placeholder="ABC1234567" autocomplete="off" style="text-transform:uppercase"><button>Check</button></div></form>
+      <div class="res" id="rV"></div>
+      <ul>
+        <li><a href="https://electoralsearch.eci.gov.in/" target="_blank" rel="noopener">Search in Electoral Roll</a><span>Official ECI search – "Search by EPIC", enter EPIC no. + state. Shows name, age, relative, constituency, polling station.</span></li>
+        <li><a href="https://voters.eci.gov.in/" target="_blank" rel="noopener">Voters' Service Portal</a><span>e-EPIC download, application status. Helpline 1950.</span></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="note">
+    <b>Important:</b> The quick checks only test the number's <i>format</i> (Aadhaar uses the Verhoeff checksum) – they do not prove a document is genuine. Always confirm on the official portal, and match name / photo / DOB with the person. Collect and store ID details only with the employee's consent and per the Aadhaar Act and DPDP Act 2023 (mask Aadhaar to last 4 digits on copies).
+  </div>
+</div>
+
+<script>
+// Verhoeff checksum for Aadhaar
+const d=[[0,1,2,3,4,5,6,7,8,9],[1,2,3,4,0,6,7,8,9,5],[2,3,4,0,1,7,8,9,5,6],[3,4,0,1,2,8,9,5,6,7],[4,0,1,2,3,9,5,6,7,8],[5,9,8,7,6,0,4,3,2,1],[6,5,9,8,7,1,0,4,3,2],[7,6,5,9,8,2,1,0,4,3],[8,7,6,5,9,3,2,1,0,4],[9,8,7,6,5,4,3,2,1,0]];
+const p=[[0,1,2,3,4,5,6,7,8,9],[1,5,7,6,2,8,3,0,9,4],[5,8,0,3,7,9,6,1,4,2],[8,9,1,6,0,4,3,5,2,7],[9,4,5,3,1,2,6,8,7,0],[4,2,8,6,5,7,3,9,0,1],[2,7,9,3,8,0,6,4,1,5],[7,0,4,6,9,1,3,2,5,8]];
+function verhoeff(n){let c=0;const a=n.split('').reverse().map(Number);for(let i=0;i<a.length;i++)c=d[c][p[i%8][a[i]]];return c===0}
+function show(el,ok,msg){el.className='res '+(ok?'ok':'bad');el.textContent=(ok?'✓ ':'✗ ')+msg}
+const $=id=>document.getElementById(id);
+
+$('fA').addEventListener('submit',e=>{e.preventDefault();const v=$('iA').value.replace(/[\s-]/g,'');const r=$('rA');
+  if(!/^\d{12}$/.test(v))return show(r,false,'Must be exactly 12 digits.');
+  if(/^[01]/.test(v))return show(r,false,'Aadhaar cannot start with 0 or 1.');
+  if(!verhoeff(v))return show(r,false,'Checksum failed – likely a typo or invalid number.');
+  show(r,true,'Format & checksum OK. Now verify on UIDAI below.')});
+
+const panType={P:'Individual',C:'Company',H:'HUF',F:'Firm / LLP',A:'AOP',T:'Trust',B:'BOI',L:'Local Authority',J:'Artificial Juridical Person',G:'Government'};
+$('fP').addEventListener('submit',e=>{e.preventDefault();const v=$('iP').value.trim().toUpperCase();const r=$('rP');
+  if(!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(v))return show(r,false,'Format must be 5 letters, 4 digits, 1 letter (ABCDE1234F).');
+  const t=panType[v[3]];if(!t)return show(r,false,'4th character "'+v[3]+'" is not a valid holder type.');
+  show(r,true,'Format OK · Holder type: '+t+'. Now verify on e-Filing below.')});
+
+$('fV').addEventListener('submit',e=>{e.preventDefault();const v=$('iV').value.trim().toUpperCase();const r=$('rV');
+  if(/^[A-Z]{3}[0-9]{7}$/.test(v))return show(r,true,'Standard EPIC format OK. Now search on ECI below.');
+  if(/^[A-Z0-9\/]{6,12}$/.test(v)&&/[A-Z]/.test(v)&&/[0-9]/.test(v))return show(r,true,'Older/state-format EPIC – search on ECI below to confirm.');
+  show(r,false,'Not a recognised EPIC format (usually ABC1234567).')});
+</script>
+</body>
+</html>
