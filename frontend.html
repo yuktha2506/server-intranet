@@ -371,7 +371,6 @@
 
     /* ---------- Apps ---------- */
     .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
-    .app-row-start { grid-column-start: 1; }
     .app {
       position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 14px; align-items: center; padding: 16px;
       border-radius: 14px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--ink); box-shadow: var(--shadow);
@@ -638,10 +637,6 @@
     /* App links: every tile the same height, icon and text on one line each */
     .apps { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); grid-auto-rows: 1fr; gap: 10px; container-type: inline-size; }
     .apps > div { display: grid; min-width: 0; }
-    .app-pair { grid-column: span 2; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    @container (width < 470px) {
-      .app-pair { grid-column: span 1; grid-template-columns: minmax(0, 1fr); }
-    }
     .app { height: 100%; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; padding: 9px 32px 9px 10px; border-radius: 9px; align-items: center; }
     .app > span:nth-child(2) { min-width: 0; }
     .app .logo { width: 34px; height: 34px; border-radius: 8px; }
@@ -1015,7 +1010,11 @@
   const WORK_SHIFTS = SHIFTS.filter((sh) => sh.code !== 'WO');
   const APPROVAL_APPS = [
     ['Paperless Approvals', 'New User request Available', 'https://intranet.microtechcnc.in:3002/', '#1d4f7a'],
-    ['RFQ Quotation', 'RFQ & Quotation Approvals', 'https://intranet.microtechcnc.in:3003/', '#1d4f7a']
+    ['RFQ Quotation', 'RFQ & Quotation Approvals', 'https://intranet.microtechcnc.in:3003/', '#1d4f7a'],
+    ['SAP B1 Approvals', 'Sign in with your SAP Business One user', 'https://intranet.microtechcnc.in:3004/', '#1d4f7a'],
+    ['IT Portal', 'IT Portal Sign in', 'https://intranet.microtechcnc.in:3005/', '#1d4f7a'],
+    ['Central Access Portal', 'One Sign-in, every application', 'https://intranet.microtechcnc.in:3007/', '#1d4f7a'],
+    ['Payroll Website', 'Under Construction', 'https://intranet.microtechcnc.in:3006/', '#1d4f7a']
   ];
   const APP_GROUPS = [
     { group: 'Business systems', items: [
@@ -1820,7 +1819,11 @@
     ['SAP', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAABLElEQVR4nO1WsY3DQAyjjPTUBtl/rGxATcCHZHzzjxSBrowbnw8wIVKk7sL4+9T1bwv47uGdBhGRAVRW9nKnFWzahAzfS2uD9wAQhBDzGVz28nG/Ekbxw3+v93tygHUIzwLBrMxe7vDCrdwv0wKoVT4eQCcuPKg+wTejQtNeZdXefwZM2a0dt/6DLTdTU2Nsr/HYuvFu85F8COkwCq56aq1fV8aOnETjgH6cjtBDe4/nLqwjJ6j7rPU8YAjPHgodkLWfyxCeNQ1WLvEwxmsjq8mSe/+Z0hR3x2PfX5Bqzv2cqM/tQbHjMcSvHR56Uk2F7eplfddQBF/Pmox8+O/78w0pVDB95DyKfCEhl/PIeUnNxB84HLgfyCTVM2bvF2AM2GO63zu8+N4nsdHvB7jm18OxO6SMAAAAAElFTkSuQmCC'],
     ['SAP, alternate address', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAABLklEQVR4nO1Wy23FMAyjg3enNsj+Y3kDegIW9Gsv/QF98rHOIYKAEKQsShnG57OuLyngP4efajDGqFWoNXbYrhVtYEI3a4fo4D0ADAI3lsqVEF08ANRw/fXb67ecIR7CszAKa8xK2MMbxgA+mK0oXx08+HkA5aJz1MSjxLwI6QQeCNESDcrs82PgAEkU+vyUR2HGLVxtPGOLjt5QvZp4RISCwpH7MIl9F9yoPbzkJjyLM90sqe23WI2YhNbTKFdbrxxeTgGbeh/hN+tp4Bv3PMDPaRfHG/KBfqHNdEvmH3mgX5yZsEeC0zlq1m/scU8Po/aQvg7olffdRrC6eIgxGLQ9UnVgH5XWmotYVUf2pW6iAI8XuHy336Cn1Th1aL+9e3ey9//3yCZ/8dvrP4c3Zv/kMfup9C0AAAAASUVORK5CYII='],
     ['Paperless Approvals', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAABOElEQVR4nO1WW47DQAgzo/6bG+T+x5obmBOw8rRf+9CulnwWpQpBicVgA43GZ6v1JQS8Y/ipBhGRiUA83XGt2Oaks+vlrgHeA0AQyFK+XNzApTauvf/37XexSAH+/fLen2ItGCn7uDO8aPPqqtkKoEb9gT4mqrv59NcMjz6jbGiCYzwdTIFo0c9rgLecWwUuCCxoqj84N1dOggTYWzO8tk4ItciDvKb5odWA6OYd4j2AzU6UcFW2exhDPCIE5gat5zkfokCb2Fa1hngwHWcUsMf6Q/e5QGsZmvK7PAVSISRUOjNrDfMDPaic3rOea4ZnO4ImffY7+KCTo3y7YV61aSUPv1O8dZYHWNuTOQrz/Xssr43UOTzu2JcQildl3LDPG1nI3ag8m2ndwK9MDNy+Mz7i/X8Sk/p9AIgS3xyTSvsQAAAAAElFTkSuQmCC'],
-    ['RFQ Quotation', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAABOklEQVR4nO1WMW7EMAyjguzUD/L/Z/kH1AtYyLnh2qJLlfEyxIqBCBRJyQ7j51PHry3gs4e/OIiITCBR2eGYK9pAFurSDjHlPhKrEpeyw0e0vIhVpX/9++0572Wx8pVtjs+d6eKVr/AY5AsjAL6+CqBG/XECLWlCqKSfqDejYjW0dk0N/Qdbgmls69G0hvguMFcKaQuhMT5Ctimy+2OID7ZMqiXu0ulxPgPaBO73EN95W5AI54q5X+DmzmiJu2rN65XMbpFmsKXRtH+Z2k1ilqbzCja7UgritssYn4CF1T280PDwBH/UPWWe8J9tqK3XOg/9F2/zr4gSx/eDPtSq1nbLznxM5wHZIqurnfJ33ktAle6ZlXrifCPYVwR56uezS0aq5wGIEMfnR0Ugiz2Zb6GPQb743Ccx4e8LbNnDZykTAsgAAAAASUVORK5CYII=']
+    ['RFQ Quotation', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAABOklEQVR4nO1WMW7EMAyjguzUD/L/Z/kH1AtYyLnh2qJLlfEyxIqBCBRJyQ7j51PHry3gs4e/OIiITCBR2eGYK9pAFurSDjHlPhKrEpeyw0e0vIhVpX/9++0572Wx8pVtjs+d6eKVr/AY5AsjAL6+CqBG/XECLWlCqKSfqDejYjW0dk0N/Qdbgmls69G0hvguMFcKaQuhMT5Ctimy+2OID7ZMqiXu0ulxPgPaBO73EN95W5AI54q5X+DmzmiJu2rN65XMbpFmsKXRtH+Z2k1ilqbzCja7UgritssYn4CF1T280PDwBH/UPWWe8J9tqK3XOg/9F2/zr4gSx/eDPtSq1nbLznxM5wHZIqurnfJ33ktAle6ZlXrifCPYVwR56uezS0aq5wGIEMfnR0Ugiz2Zb6GPQb743Ccx4e8LbNnDZykTAsgAAAAASUVORK5CYII='],
+    ['IT Portal', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAABBklEQVR42u2Wu5EDMQxDHz2Xgx24/7LcAVgBHOw6uZuLqNBKxGGAgQB+VOH3mQd/zzf3b66qeqCZrqpe4ymBZtAVrjlX8wQoqD6jwbhc9l6/n/tuK6UzHsVoKGLiJV6FAn1aA+RVf5AkiRLiK/YST6BE5o7WeJJlEkDRGs+WjEHs31uhxAsQI8pi6weyiG6qe/0AK4kP6XcxjCPpiL+5PImMvMezjJPgM/rpEk8BpKV+D8B0w4wU4908IJFsTBQ5B/STTSzZIE7US6IoSOEAHqCrhY/VnxQRFPmAv9UMZDLF02f20dAgT7dP4KkNrYID/EK/1JB2b/fb7a+MLCfaz+fvf3KRewO12OwvKaCnYQAAAABJRU5ErkJggg=='],
+    ['Central Access Portal', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAABCklEQVR42u2WsXEEQQgEG9X7QwaXf1iXwRDByLh/RypZrCksCqMLGGC3wk+bL37bf+zPWFU1RTNdVb3mKWE0g1ByIOdqrrmgoHrJe32cm7J63b8PTyilMxrFMF3ExEtehQJ9VgPk1X6QJIki4sf3kieQLROB9jyTSE4ARWseAWQQ+3q/QKNAJ3eoWepL4icxSOwD/XtESXyof8HYcSSd0FcQOYqMfIBnP3X7QP9ewEXmKqVAtFnnBxFYenTZ3pdOBucyw72fPyFhyX7OoE/cFxKkcIAHKInxofl7lxwUWXs9qgEymeLyqfetQZ5ezt+bp/u6aRV4Py+JwnuBfeReSVYs7/ej/v+Tq9g3NibrYhapTcQAAAAASUVORK5CYII='],
+    ['Payroll Website', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAABBklEQVR42u2Wu3FFQQhDDx7n2g5u/2W9DkQFcrDPiT2OIDTJagg0IH5b4af1B7/t3/enr6oOnEOfC4d8SujuRigZxvcJlHhIU6K0o0HTlD3X7/P9vk5S2qlRjKCIiYd8FQr0PRogj+aDJElwiC/2kE+gKOaiMZ/l2CS8iafxObIAsZKvkQ2JE7zA54By4YJ+smInXtIvspI4kjbqq8REiowW9AsRUvCOfvh2TABppf8gxtJNfrpfVKbIY5rXcL/ceiAiG8RCvyQhCVKY8r3vm5vmxUHeyFdEBN1ZWbhvHNOp0uOVe6TuB+Q+xxt8HdpHBV65bznoCcbz/gOELcvz+aj//+TI9wULh/k2q2hXcAAAAABJRU5ErkJggg=='],
+    ['SAP B1 Approvals', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAABBUlEQVR42u2WsXFlMQwDlx7nUAe//7J+B1AFe8GzHdzNRVJoRhgGGBIUSI38HfuDf+M399/czKw9a7HXzKxjviiUTR54XPMsXosyMOuSBt1Me67f5w+KkzszskAH+8ATvpGBfFsD0iN/oKo02Af3kC+QYjGQK3xtqkDMMZ9+vZNwpV+NWK3Scz4kJqDtDf2awtP1Ff0KYk1ya75qTMkV/Uwb6QX9RqbZwKuP8Y79FkkpTfTOfK0YUy/ol5BiWgg3/KYQSeSU7+u+CZs3i/Rsn6LRJHls18P6PoEJW9jO5NUr9ygsIN1r9QbfXpuuDPTKfesbX1JO7xvPmqfa9Nwf8/ufPMr9Ab2W80Uwwm4wAAAAAElFTkSuQmCC']
   ]);
   function appTile([title, sub, url, color], id) {
     const c = color || colorFor(title);
@@ -1833,14 +1836,9 @@
     ${externalMark}</a>${id ? `<button class="btn btn-sm btn-danger app-del admin-only" data-act="del-link" data-id="${id}" aria-label="Delete link ${esc(title)}">${icon('trash')}</button>` : ''}`;
   }
 
+  // Tiles flow freely: the .apps grid fits as many columns as the screen width allows.
   function appTiles(items) {
-    const tile = (item) => `<div${item[0] === 'SAP dispatcher' ? ' class="app-row-start"' : ''} style="position:relative">${appTile(item, item[4])}</div>`;
-    const pairStart = items.findIndex((item, index) => item[2] === APPROVAL_APPS[0][2] && items[index + 1]?.[2] === APPROVAL_APPS[1][2]);
-    if (pairStart === -1) return items.map(tile).join('');
-    const before = items.slice(0, pairStart).map(tile).join('');
-    const pair = items.slice(pairStart, pairStart + APPROVAL_APPS.length).map(tile).join('');
-    const after = items.slice(pairStart + APPROVAL_APPS.length).map(tile).join('');
-    return `${before}<div class="app-pair">${pair}</div>${after}`;
+    return items.map((item) => `<div style="position:relative">${appTile(item, item[4])}</div>`).join('');
   }
   /* ---------- Browser chooser for business apps ----------
      The current browser opens links directly. Other browsers are opened through the
